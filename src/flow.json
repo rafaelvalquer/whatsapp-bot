@@ -1,0 +1,64 @@
+{
+  "start": "saudacao",
+  "nodes": {
+    "saudacao": {
+      "id": "saudacao",
+      "type": "choice",
+      "prompt": "Seja bem vindo, {{nome}}!",
+      "options": [
+        { "key": "1", "label": "continuar", "next": "menu_principal" },
+        { "key": "2", "label": "sair", "next": "fim" }
+      ],
+      "fallback": "Opção inválida."
+    },
+    "menu_principal": {
+      "id": "menu_principal",
+      "type": "choice",
+      "prompt": "Menu principal:",
+      "options": [
+        { "key": "1", "label": "consultar saldo", "next": "consultar_saldo" },
+        { "key": "2", "label": "suporte", "next": "suporte_input" },
+        { "key": "3", "label": "gemini", "next": "gemini" },
+        { "key": "4", "label": "sair", "next": "fim" }
+      ],
+      "fallback": "Opção inválida."
+    },
+    "consultar_saldo": {
+      "id": "consultar_saldo",
+      "type": "task",
+      "prompt": "Estamos consultando seu saldo"
+    },
+    "saldo_show": {
+      "id": "saldo_show",
+      "type": "choice",
+      "prompt": "Seu saldo é {{saldo}} reais.",
+      "options": [
+        { "key": "1", "label": "voltar", "next": "menu_principal" },
+        { "key": "2", "label": "cancelar", "next": "cancelar" }
+      ]
+    },
+
+    "cancelar": {
+      "id": "cancelar",
+      "type": "input",
+      "prompt": "Para cancelar, digite sua data de nascimento no formato DD/MM/AAAA. Ou digite 'voltar'.",
+      "next": "cancelar_proc"
+    },
+
+    "cancelar_proc": {
+      "id": "cancelar_proc",
+      "type": "choice",
+      "prompt": "Cancelamento confirmado para {{nascimento}}.",
+      "options": [{ "key": "1", "label": "início", "next": "menu_principal" }],
+      "fallback": "Digite 1 para voltar ao início."
+    },
+
+    "gemini": {
+      "id": "gemini",
+      "type": "task",
+      "prompt": "Chat IA iniciado. Faça sua pergunta. Para voltar ao menu, digite 'sair'."
+    },
+
+    "fim": { "id": "fim", "type": "terminal", "prompt": "Até logo." }
+  }
+}
